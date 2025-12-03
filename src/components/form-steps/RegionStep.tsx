@@ -5,6 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormData } from "@/pages/FormFlow";
+import { Country, State } from "country-state-city";
+
 
 interface RegionStepProps {
   data: FormData;
@@ -12,7 +14,7 @@ interface RegionStepProps {
   onNext: () => void;
   onBack: () => void;
 }
-
+const countries = Country.getAllCountries();
 const dietaryOptions = [
   { value: "vegetarian", label: "Vegetarian" },
   { value: "vegan", label: "Vegan" },
@@ -47,6 +49,7 @@ const RegionStep = ({ data, updateData, onNext, onBack }: RegionStepProps) => {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+const states = data.country ? State.getStatesOfCountry(data.country) : [];
 
   const handleNext = () => {
     if (validate()) {
@@ -72,14 +75,13 @@ const RegionStep = ({ data, updateData, onNext, onBack }: RegionStepProps) => {
             <SelectTrigger className="mt-2">
               <SelectValue placeholder="Select your country" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="india">India</SelectItem>
-              <SelectItem value="usa">United States</SelectItem>
-              <SelectItem value="uk">United Kingdom</SelectItem>
-              <SelectItem value="canada">Canada</SelectItem>
-              <SelectItem value="australia">Australia</SelectItem>
-              <SelectItem value="other">Other</SelectItem>
-            </SelectContent>
+           <SelectContent>
+  {countries.map((country) => (
+    <SelectItem key={country.isoCode} value={country.isoCode}>
+      {country.name}
+    </SelectItem>
+  ))}
+</SelectContent>
           </Select>
           {errors.country && <p className="text-destructive text-sm mt-1">{errors.country}</p>}
         </div>
@@ -94,23 +96,13 @@ const RegionStep = ({ data, updateData, onNext, onBack }: RegionStepProps) => {
             <SelectTrigger className="mt-2">
               <SelectValue placeholder="Select your state" />
             </SelectTrigger>
-            <SelectContent>
-              {data.country === "india" ? (
-                <>
-                  <SelectItem value="maharashtra">Maharashtra</SelectItem>
-                  <SelectItem value="karnataka">Karnataka</SelectItem>
-                  <SelectItem value="delhi">Delhi</SelectItem>
-                  <SelectItem value="tamil-nadu">Tamil Nadu</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </>
-              ) : (
-                <>
-                  <SelectItem value="state1">State 1</SelectItem>
-                  <SelectItem value="state2">State 2</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </>
-              )}
-            </SelectContent>
+          <SelectContent>
+  {states.map((state) => (
+    <SelectItem key={state.isoCode} value={state.isoCode}>
+      {state.name}
+    </SelectItem>
+  ))}
+</SelectContent>
           </Select>
           {errors.state && <p className="text-destructive text-sm mt-1">{errors.state}</p>}
         </div>

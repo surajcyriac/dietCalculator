@@ -29,7 +29,13 @@ export interface FormData {
   dietaryPreferences?: string[];
   
   // Step 4: Current Diet (optional)
-  currentDietText?: string;
+  currentDiet?: {
+    breakfast?: string;
+    lunch?: string;
+    dinner?: string;
+    snacks?: string;
+    [key: string]: string | undefined; // for flexibility, e.g. "brunch", "late night", etc.
+  };
   currentDietStructured?: any[];
   
   // Step 5: Food Pool (optional)

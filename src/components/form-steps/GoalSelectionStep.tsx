@@ -19,14 +19,14 @@ const goals = [
     value: "bulking",
     label: "Bulking",
     icon: TrendingUp,
-    description: "Maximize muscle growth with a calorie surplus",
+    description: "Maximize muscle growth with a calorie surplus ( weightgain )",
     color: "text-accent-warm",
   },
   {
     value: "cutting",
     label: "Cutting",
     icon: TrendingDown,
-    description: "Reduce body fat while preserving muscle",
+    description: "Reduce body fat while preserving muscle ( weightloss )",
     color: "text-primary",
   },
   {
@@ -118,8 +118,8 @@ const GoalSelectionStep = ({
               value={[data.calorieDelta || 300]}
               onValueChange={(value) => updateData({ calorieDelta: value[0] })}
               min={100}
-              max={800}
-              step={50}
+              max={1000}
+              step={10}
               className="mb-2"
             />
             <p className="text-xs text-muted-foreground">

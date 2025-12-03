@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FormData } from "@/pages/FormFlow";
 import { Info } from "lucide-react";
+import { Input } from "../ui/input";
 
 interface CurrentDietStepProps {
   data: FormData;
@@ -14,6 +15,8 @@ interface CurrentDietStepProps {
 }
 
 const CurrentDietStep = ({ data, updateData, onNext, onBack }: CurrentDietStepProps) => {
+  const currentDiet = data.currentDiet || {};
+
   return (
     <Card className="p-8 gradient-card shadow-custom-md max-w-3xl mx-auto">
       <h2 className="text-2xl font-bold mb-2">Current Diet (Optional)</h2>
@@ -38,13 +41,56 @@ const CurrentDietStep = ({ data, updateData, onNext, onBack }: CurrentDietStepPr
         <TabsContent value="text" className="space-y-4">
           <div>
             <Label htmlFor="diet-text">Describe your typical daily diet</Label>
-            <Textarea
-              id="diet-text"
-              value={data.currentDietText || ""}
-              onChange={(e) => updateData({ currentDietText: e.target.value })}
-              placeholder="Example:&#10;Breakfast: Oats with milk and banana&#10;Mid-morning: Protein shake&#10;Lunch: Chicken breast with rice and vegetables&#10;Evening snack: Fruits and nuts&#10;Dinner: Fish with quinoa and salad"
-              className="mt-2 min-h-[200px] font-mono text-sm"
+             <p className="font-medium mt-2">Breakfast</p>
+            <Input
+              id="breakfast"
+              value={currentDiet.breakfast || ""}
+              onChange={(e) =>
+                updateData({
+                  currentDiet: {
+                    ...currentDiet,
+                    breakfast: e.target.value,
+                  },
+                })
+              }
+              placeholder="Example:&#10; Oats with milk and banana&#10;Mid-morning: Protein shake&#10;Lunch: Chicken breast with rice and vegetables&#10;Evening snack: Fruits and nuts&#10;Dinner: Fish with quinoa and salad"
+              className="mb-2 min-h-[70px] font-mono text-sm"
             />
+                  <p className="font-medium">Lunch</p>
+
+            <Input
+              id="lunch"
+              value={currentDiet.lunch || ""}
+              onChange={(e) => updateData({
+                currentDiet: {
+                    ...currentDiet,
+                    lunch: e.target.value,} })}
+              placeholder="Example:&#10; Chicken breast with rice and vegetables"
+              className="mb-2 min-h-[70px] font-mono text-sm"
+            />
+                         <p className="font-medium">Dinner</p>
+
+            <Input
+              id="dinner"
+              value={currentDiet.dinner || ""}
+              onChange={(e) => updateData({currentDiet: {
+                    ...currentDiet,
+                    dinner: e.target.value,} })}
+              placeholder="Example:&#10; Fish with quinoa and salad"
+              className="mb-2 min-h-[70px] font-mono text-sm"
+            />
+                         <p className="font-medium">Snacks</p>
+
+            <Input
+              id="snacks"
+              value={currentDiet.snacks || ""}
+              onChange={(e) => updateData({currentDiet: {
+                    ...currentDiet,
+                    snacks: e.target.value,} })}
+              placeholder="Example:&#10; Fruits and nuts"
+              className="mb-2 min-h-[70px] font-mono text-sm"
+            />
+
             <p className="text-xs text-muted-foreground mt-2">
               Describe what you typically eat in a day, including meal times if possible
             </p>
@@ -70,7 +116,7 @@ const CurrentDietStep = ({ data, updateData, onNext, onBack }: CurrentDietStepPr
           className="flex-1 gradient-primary text-primary-foreground"
           size="lg"
         >
-          {data.currentDietText ? "Continue" : "Skip This Step"}
+          {data.currentDiet ? "Continue" : "Skip This Step"}
         </Button>
       </div>
     </Card>
