@@ -51,7 +51,7 @@ const RegionStep = ({ data, updateData, onNext, onBack }: RegionStepProps) => {
   };
 const states = data.country ? State.getStatesOfCountry(data.country) : [];
 
-  const handleNext = () => {
+  const handleNext = () => {    
     if (validate()) {
       onNext();
     }

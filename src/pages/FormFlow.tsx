@@ -39,7 +39,7 @@ export interface FormData {
   currentDietStructured?: any[];
   
   // Step 5: Food Pool (optional)
-  foodPool?: any[];
+  foodPool?: string
 }
 
 const FormFlow = () => {

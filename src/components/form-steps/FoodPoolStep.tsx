@@ -27,26 +27,53 @@ const FoodPoolStep = ({ data, updateData, onNext, onBack }: FoodPoolStepProps) =
       </div>
 
       <div className="bg-muted/50 p-12 rounded-lg text-center">
-        <p className="text-muted-foreground mb-4">
+        {/* <p className="text-muted-foreground mb-4">
           Food pool entry feature coming soon. This will allow you to specify exactly
           which foods the AI should use when generating your diet plan.
         </p>
         <p className="text-sm text-muted-foreground">
           For now, the AI will generate a diverse diet plan based on your region and
           dietary preferences.
-        </p>
+        </p> */}
+        <div>
+          <label htmlFor="foodPool" className="block text-left font-medium mb-2">
+            Enter foods (comma separated)
+          </label>
+          <input
+            id="foodPool"
+            type="text"
+            className="w-full p-3 rounded border border-muted focus:outline-none focus:ring-2 focus:ring-primary"
+            placeholder="e.g. chicken breast, brown rice, broccoli"
+            value={data.foodPool || ""}
+            onChange={e =>
+              updateData({
+                foodPool: e.target.value,
+              })
+            }
+          />
+          <p className="text-xs text-muted-foreground mt-2">
+            List foods separated by commas. The AI will only use these foods in your plan.
+          </p>
+        </div>
       </div>
 
       <div className="flex gap-4 mt-8">
         <Button onClick={onBack} variant="outline" size="lg" className="flex-1">
           Back
         </Button>
-        <Button
+        {/* <Button
           onClick={onNext}
           className="flex-1 gradient-primary text-primary-foreground"
           size="lg"
         >
           Skip This Step
+        </Button> */}
+         <Button
+          onClick={onNext}
+          className="flex-1 gradient-primary text-primary-foreground"
+          size="lg"
+        >
+          {data.foodPool ? "Continue" : "Skip This Step"}
         </Button>
       </div>
     </Card>

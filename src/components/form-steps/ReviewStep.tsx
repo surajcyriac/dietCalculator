@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FormData } from "@/pages/FormFlow";
-import { Sparkles, User, Target, MapPin, Utensils } from "lucide-react";
+import { Sparkles, User, Target, MapPin, Utensils,Banana,CookingPot  } from "lucide-react";
 
 interface ReviewStepProps {
   data: FormData;
@@ -149,10 +149,64 @@ const ReviewStep = ({ data, onSubmit, onBack }: ReviewStepProps) => {
               </div>
             </div>
           </div>
+      {/* current Diet */}
+      {data.currentDiet && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 text-primary mb-3">
+            <Banana className="h-5 w-5" />
+            <h3 className="font-semibold">Current Diet</h3>
+          </div>
+          <div className="space-y-2 pl-7">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground mr-2">Breakfast:</span>
+              <span className="font-medium capitalize">{data.currentDiet.breakfast}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground mr-2">Lunch:</span>
+              <span className="font-medium capitalize">{data.currentDiet.lunch}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground mr-2">Dinner:</span>
+              <span className="font-medium capitalize">{data.currentDiet.dinner}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground mr-2">Snacks:</span>
+              <span className="font-medium capitalize ">{data.currentDiet.snacks}</span>
+            </div>
+          </div>
+        </div>
+      )}
+      {/*  Diet preferences */}
+      {data.foodPool && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 text-primary mb-3">
+            <CookingPot  className="h-5 w-5" />
+            <h3 className="font-semibold">Avaliable food items</h3>
+          </div>
+          <div className="space-y-2 pl-7">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground mr-2">Items:</span>
+              <span className="font-medium capitalize">{data.foodPool}</span>
+            </div>
+            {/* <div className="flex justify-between">
+              <span className="text-muted-foreground">Lunch:</span>
+              <span className="font-medium capitalize">{data.currentDiet.lunch}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Dinner:</span>
+              <span className="font-medium capitalize">{data.currentDiet.dinner}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Snacks:</span>
+              <span className="font-medium capitalize">{data.currentDiet.snacks}</span>
+            </div> */}
+          </div>
+        </div>
+      )}
         </div>
 
         {/* Calculated Metrics */}
-        <div className="mt-8 p-6 bg-gradient-primary rounded-xl text-primary-foreground">
+        <div className="mt-8 p-6   bg-primary-light text-primary rounded-xl   shadow-xl ">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <div>
               <div className="text-sm opacity-90 mb-1">Maintenance</div>
@@ -185,15 +239,19 @@ const ReviewStep = ({ data, onSubmit, onBack }: ReviewStepProps) => {
           </div>
         </div>
 
-        {data.currentDietText && (
+        {/* {data.currentDiet && (
           <div className="mt-6 p-4 bg-muted/50 rounded-lg">
             <div className="text-sm font-medium mb-2">Current Diet Notes:</div>
             <div className="text-sm text-muted-foreground whitespace-pre-wrap">
-              {data.currentDietText.slice(0, 200)}
-              {data.currentDietText.length > 200 && "..."}
+              {typeof data.currentDiet === "string"
+                ? data.currentDiet.slice(0, 200)
+                : JSON.stringify(data.currentDiet).slice(0, 200)}
+              {(typeof data.currentDiet === "string"
+                ? data.currentDiet.length
+                : JSON.stringify(data.currentDiet).length) > 200 && "..."}
             </div>
           </div>
-        )}
+        )} */}
       </Card>
 
       <div className="flex gap-4">
