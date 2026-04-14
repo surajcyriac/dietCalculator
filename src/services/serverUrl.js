@@ -1,2 +1,1 @@
-const SERVER_URL = "http://localhost:5000"
-export default SERVER_URL
+export const SERVER_URL = "http://localhost:5000";

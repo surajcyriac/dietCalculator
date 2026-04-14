@@ -1,78 +1,46 @@
+import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
-import { Download, RefreshCw, Edit, TrendingUp } from "lucide-react";
+import { Download, RefreshCw, Edit, TrendingUp, Loader2 } from "lucide-react";
 import { FormData } from "./FormFlow";
+import { dietFindAPI } from "../services/allAPI";
+import { log } from "console";
 
 const Results = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const formData = location.state?.formData as FormData;
 
-  // Mock AI-generated diet data
-  const dietPlan = {
-    dailyCalories: 2500,
-    protein: 180,
-    carbs: 280,
-    fats: 75,
-    meals: [
-      {
-        name: "Breakfast",
-        time: "8:00 AM",
-        calories: 550,
-        items: [
-          { food: "Oatmeal", weight: 80, protein: 10, carbs: 52, fats: 5 },
-          { food: "Banana", weight: 120, protein: 1, carbs: 27, fats: 0 },
-          { food: "Almonds", weight: 30, protein: 6, carbs: 6, fats: 14 },
-        ],
-      },
-      {
-        name: "Mid-Morning Snack",
-        time: "11:00 AM",
-        calories: 300,
-        items: [
-          { food: "Greek Yogurt", weight: 200, protein: 20, carbs: 12, fats: 10 },
-        ],
-      },
-      {
-        name: "Lunch",
-        time: "1:00 PM",
-        calories: 700,
-        items: [
-          { food: "Grilled Chicken", weight: 150, protein: 45, carbs: 0, fats: 8 },
-          { food: "Brown Rice", weight: 100, protein: 7, carbs: 77, fats: 2 },
-          { food: "Mixed Vegetables", weight: 150, protein: 4, carbs: 20, fats: 1 },
-        ],
-      },
-      {
-        name: "Pre-Workout Snack",
-        time: "4:00 PM",
-        calories: 250,
-        items: [
-          { food: "Whole Wheat Toast", weight: 60, protein: 6, carbs: 30, fats: 2 },
-          { food: "Peanut Butter", weight: 20, protein: 5, carbs: 4, fats: 8 },
-        ],
-      },
-      {
-        name: "Dinner",
-        time: "7:30 PM",
-        calories: 600,
-        items: [
-          { food: "Salmon", weight: 150, protein: 35, carbs: 0, fats: 15 },
-          { food: "Quinoa", weight: 80, protein: 12, carbs: 58, fats: 6 },
-          { food: "Broccoli", weight: 150, protein: 5, carbs: 11, fats: 1 },
-        ],
-      },
-      {
-        name: "Evening Snack",
-        time: "9:30 PM",
-        calories: 100,
-        items: [
-          { food: "Cottage Cheese", weight: 100, protein: 11, carbs: 4, fats: 4 },
-        ],
-      },
-    ],
+  const [dietPlan, setDietPlan] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchDietPlan = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const response = await dietFindAPI(formData);
+      if (response && response.status === 200) {
+        setDietPlan(response.data);
+      } else {
+        setError(response?.response?.data?.error || "Failed to generate diet plan. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setError("An error occurred while connecting to the server.");
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  useEffect(() => {
+    if (!formData) {
+      navigate('/form');
+    } else {
+      fetchDietPlan();
+    }
+  }, [formData, navigate]);
 
   const handleDownloadPDF = () => {
     // Implement PDF download
@@ -80,13 +48,33 @@ const Results = () => {
   };
 
   const handleRegenerate = () => {
-    // Implement regeneration
-    console.log("Regenerating diet...");
+    console.log(formData);
+    fetchDietPlan();
   };
 
   const handleEditInputs = () => {
     navigate("/form");
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen gradient-hero py-12 px-4 flex flex-col items-center justify-center">
+        <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
+        <h2 className="text-2xl font-semibold">AI is analyzing your profile...</h2>
+        <p className="text-muted-foreground mt-2">Crafting your perfect diet plan.</p>
+      </div>
+    );
+  }
+
+  if (error || !dietPlan) {
+    return (
+      <div className="min-h-screen gradient-hero py-12 px-4 flex flex-col items-center justify-center text-center">
+        <h2 className="text-2xl font-semibold text-destructive mb-4">Error</h2>
+        <p className="text-muted-foreground mb-6 max-w-md">{error || "Something went wrong."}</p>
+        <Button onClick={() => navigate("/form")}>Go Back</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen gradient-hero py-12 px-4">
