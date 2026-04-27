@@ -5,3 +5,7 @@ import { SERVER_URL } from "../services/serverUrl"
 export const dietFindAPI = async (reqBody) => {
     return await commonAPI("POST", `${SERVER_URL}/finddiet`, reqBody)
 }
+
+export const workoutFindAPI = async (reqBody) => {
+    return await commonAPI("POST", `${SERVER_URL}/generateworkout`, reqBody)
+}

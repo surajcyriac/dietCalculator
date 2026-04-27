@@ -81,7 +81,7 @@ const Index = () => {
           <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight animate-in fade-in slide-in-from-bottom-5 duration-700 delay-100">
             Build Your Perfect
             <br />
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
+            <span className="bg-gradient-primary bg-clip-text text-black">
               Diet Plan with AI
             </span>
           </h1>
@@ -98,6 +98,14 @@ const Index = () => {
             >
               Start Building Your Diet
               <ArrowRight className="h-5 w-5" />
+            </Button>
+            <Button
+              onClick={() => navigate("/workout-form")}
+              variant="outline"
+              size="lg"
+              className="text-lg px-8 py-6 gap-2 border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+            >
+              View Gym Plan <ArrowRight className="h-4 w-4" />
             </Button>
             <Button
               onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}

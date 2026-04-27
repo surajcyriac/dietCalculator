@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import FormFlow from "./pages/FormFlow";
 import Results from "./pages/Results";
+import WorkoutPlan from "./pages/WorkoutPlan";
+import WorkoutForm from "./pages/WorkoutForm";
 import NotFound from "./pages/NotFound";
 
 
@@ -21,6 +23,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/form" element={<FormFlow />} />
           <Route path="/results" element={<Results />} />
+          <Route path="/workout-form" element={<WorkoutForm />} />
+          <Route path="/workout" element={<WorkoutPlan />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
